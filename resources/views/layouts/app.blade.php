@@ -146,6 +146,45 @@
             font-size: 1.2rem;
             width: 30px;
         }
+
+        /* New styles for navbar */
+        .dropdown-menu {
+            background-color: white;
+            border: 1px solid rgba(111, 66, 193, 0.1);
+            box-shadow: 0 5px 15px rgba(111, 66, 193, 0.15);
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .dropdown-item {
+            color: var(--dark-purple);
+            transition: all 0.2s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin: 2px 5px;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--light-purple);
+            color: var(--primary-purple);
+            transform: translateX(5px);
+        }
+
+        .dropdown-divider {
+            border-color: rgba(111, 66, 193, 0.1);
+        }
+
+        .nav-link .badge {
+            font-size: 0.6rem;
+            padding: 0.2rem 0.4rem;
+            margin-left: -8px;
+            margin-top: -5px;
+        }
+
+        .dropdown-toggle::after {
+            vertical-align: middle;
+            margin-left: 5px;
+        }
     </style>
 </head>
 <body class="gradient-bg">
@@ -161,25 +200,65 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     @if(session('user_role') === 'admin')
-                        <li class="nav-item">
-                            <a class="nav-link" href="/admin/dashboard">
-                                <i class="bi bi-speedometer2 me-1"></i>Dashboard Admin
+                        <!-- Admin Dropdown Menu -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-speedometer2 me-1"></i>Admin
                             </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" href="/admin/dashboard">
+                                        <i class="bi bi-graph-up me-2"></i>Dashboard
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="/admin/products">
+                                        <i class="bi bi-box-seam me-2"></i>Manajemen Produk
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="/admin/expenses">
+                                        <i class="bi bi-cash-stack me-2"></i>Biaya Produksi
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" href="/catalog">
+                                        <i class="bi bi-shop me-2"></i>Lihat Katalog
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
-                    @elseif(session('user_role') === 'user')
+                    @endif
+
+                    @if(session('user_role') === 'user')
+                        <!-- User Menu Items -->
                         <li class="nav-item">
                             <a class="nav-link" href="/dashboard">
                                 <i class="bi bi-house-door me-1"></i>Dashboard
                             </a>
                         </li>
-                    @endif
 
-                    @if(session('user_role'))
+                        <!-- CART ICON -->
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="/cart">
+                                <i class="bi bi-cart me-1"></i>Keranjang
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                      style="font-size: 0.6rem; padding: 0.25rem 0.4rem;">
+                                    3
+                                </span>
+                            </a>
+                        </li>
+
                         <li class="nav-item">
                             <a class="nav-link" href="/catalog">
                                 <i class="bi bi-grid-3x3-gap me-1"></i>Katalog
                             </a>
                         </li>
+                    @endif
+
+                    @if(session('user_role'))
+                        <!-- Logout -->
                         <li class="nav-item">
                             <form method="POST" action="/logout">
                                 @csrf
@@ -189,6 +268,7 @@
                             </form>
                         </li>
                     @else
+                        <!-- Guest Menu -->
                         <li class="nav-item">
                             <a class="nav-link" href="/login">
                                 <i class="bi bi-box-arrow-in-right me-1"></i>Login
@@ -260,34 +340,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- Admin -->
-@if(session('user_role') === 'admin')
-    <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-            <i class="bi bi-speedometer2 me-1"></i>Admin
-        </a>
-        <ul class="dropdown-menu">
-            <li>
-                <a class="dropdown-item" href="/admin/products">
-                    <i class="bi bi-box-seam me-2"></i>Manajemen Produk
-                </a>
-            </li>
-            <li>
-                <a class="dropdown-item" href="/admin/expenses">
-                    <i class="bi bi-cash-stack me-2"></i>Biaya Produksi
-                </a>
-            </li>
-            <li><hr class="dropdown-divider"></li>
-            <li>
-                <a class="dropdown-item" href="/admin/dashboard">
-                    <i class="bi bi-graph-up me-2"></i>Dashboard
-                </a>
-            </li>
-        </ul>
-    </li>
-@endif
-
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
